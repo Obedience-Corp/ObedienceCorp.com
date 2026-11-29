@@ -74,6 +74,15 @@
       "url": "https://github.com/Obedience-Corp/camp-leverage-all"
     },
     {
+      "id": 1476153843,
+      "slug": "comfyui-video-skill",
+      "name": "comfyui-video-skill",
+      "description": "Agent skill that renders videos with a ComfyUI workflow and collects them in short waits",
+      "archived": false,
+      "fork": false,
+      "url": "https://github.com/Obedience-Corp/comfyui-video-skill"
+    },
+    {
       "id": 1352927156,
       "slug": "cursor-agent-go",
       "name": "cursor-agent-go",
@@ -282,6 +291,18 @@
     }
   ],
   "releases": [
+    {
+      "id": 461988166,
+      "repo": "obey-voice",
+      "tag": "models-1",
+      "slug": "models-1",
+      "name": "Model files 1",
+      "publishedAt": "2026-11-29T01:22:49.000Z",
+      "updatedAt": "2026-11-29T01:22:49.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-voice/releases/tag/models-1",
+      "body": "Model files that Obey Voice downloads at install time, kept here so an install does not depend on a third party's release page.\n\n**Files in this release are never replaced.** A changed model gets a new file name or a new release. Obey Voice pins the SHA-256 of each file.\n\n| File | SHA-256 | Source | Licence |\n|---|---|---|---|\n| `kokoro-multi-lang-v1_0.tar.bz2` | `60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4` | Unmodified copy of the file of the same name in the [sherpa-onnx `tts-models` release](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models), as published 2026-10-26 | Apache-2.0; the licence text is in the archive |\n\nThis is not a release of Obey Voice. Application releases are tagged `v*`."
+    },
     {
       "id": 460235087,
       "repo": "muse-spark-go",
