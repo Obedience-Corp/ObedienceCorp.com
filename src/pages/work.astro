@@ -14,7 +14,7 @@ if (!festival) {
 
 <Base
   title="Work — Obedience Corp"
-  description="Explore Camp and Fest, the Obey agent runtime, Festival App, Festival Activity, and our engineering engagements."
+  description="Explore Camp and Fest, the Obey agent runtime, Festival App, Obey Voice, and our engineering engagements."
   current="/work"
 >
   <section class="inner-hero inner-hero-split work-hero">
@@ -24,8 +24,8 @@ if (!festival) {
       <p>
         Obedience Corp builds in the open where it can, and under NDA where it
         can’t. Camp and Fest organize our agent work, Obey manages execution,
-        and Festival App brings the workspace to the desktop. Explore the
-        available tools and the upcoming desktop app below.
+        Festival App brings the workspace to the desktop, and Obey Voice lets
+        you talk with your agents. Explore each one below.
       </p>
     </div>
     <ExecutionTrace title="PUBLIC ARTIFACT / FESTIVAL" compact />
@@ -158,7 +158,7 @@ if (!festival) {
         <p class="section-label">03 / DESKTOP APP</p>
         <h2>Festival App</h2>
       </div>
-      <p>PUBLIC RELEASE COMING SOON</p>
+      <p>MACOS, WINDOWS, LINUX · EARLY RELEASE</p>
     </header>
 
     <div class="work-case-grid">
@@ -167,76 +167,84 @@ if (!festival) {
           A desktop home for your camps, agents, and festivals.
         </p>
         <p>
-          Festival App brings camp browsing, saved context, agent sessions, and
-          festival progress into one desktop workspace. It connects to Obey for
-          agent sessions and uses Camp and Fest for the work kept on disk.
+          Festival App puts your camps, agent sessions, plans, and files in one
+          desktop workspace. Run Claude Code sessions side by side, see which
+          one is waiting on you, and open the plan beside an agent’s
+          conversation, the files it changed, and a terminal to run the tests.
         </p>
         <p>
-          Festival App is preparing for its first public release. Camp, Fest,
-          and Obey are available through the CLI today. The app’s public launch
-          will be announced on fest.build.
+          Switch to Activity to see what changed across your camps and
+          projects, built from git history and Festival progress on your
+          machine.
+        </p>
+        <p>
+          Setup installs Git, Camp, Fest, and Obey for you. This is an early
+          release: the macOS and Windows builds are not yet signed, so your
+          system may warn you on first launch. Camp and Fest give you the same
+          workspaces from the CLI if you prefer the terminal.
         </p>
         <div class="inline-links">
-          <a href="https://fest.build/#app">About the upcoming app ↗</a>
-          <a href="https://fest.build/#start">Use the CLI today ↗</a>
+          <a href="https://fest.build/app">Download Festival App ↗</a>
+          <a href="https://fest.build/#start">Use the CLI instead ↗</a>
         </div>
       </div>
       <dl class="work-facts">
-        <div><dt>STATUS</dt><dd>Public release pending</dd></div>
-        <div><dt>SURFACE</dt><dd>Desktop app</dd></div>
+        <div><dt>STATUS</dt><dd>Early release</dd></div>
+        <div><dt>RUNS ON</dt><dd>macOS, Windows, and Linux</dd></div>
         <div><dt>CONNECTS</dt><dd>Camp, Fest, and Obey</dd></div>
-        <div><dt>FOCUS</dt><dd>Workspace and agent interaction</dd></div>
+        <div><dt>FOCUS</dt><dd>Agent sessions, plans, and activity</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="work-case" id="festival-activity">
+  <section class="work-case" id="obey-voice">
     <header class="work-case-head">
       <div>
-        <p class="section-label">04 / ACTIVITY TIMELINE</p>
-        <h2>Festival Activity</h2>
+        <p class="section-label">04 / VOICE</p>
+        <h2>Obey Voice</h2>
       </div>
-      <p>MACOS AND LINUX · PAID</p>
+      <p>AGPL-3.0 · MACOS AND LINUX</p>
     </header>
 
     <div class="work-case-grid">
       <div class="work-case-copy">
         <p class="work-case-lede">
-          A desktop timeline of the work in your camps, built on your machine.
+          Talk to your agents and turn your reading into audio, with local
+          models.
         </p>
         <p>
-          Festival Activity reads your git history and your Festival progress
-          and shows you the shape of a month, a quarter, or a single afternoon,
-          across every camp you have. It reads and nothing else: it does not
-          edit your documents, run agents, or send anything anywhere.
+          Obey Voice brings several AI agents into one voice conversation, each
+          with its own voice, model, and personality. Call one by name, let
+          them hand questions to each other, and interrupt at any time.
         </p>
         <p>
-          Festival Activity is the separate, paid timeline product. Camp and
-          Fest stay free and open source.
+          The same speech stack turns EPUBs, PDFs, and articles into audio,
+          takes meeting notes with live transcripts and speaker labels, and
+          gives your own scripts speech through a CLI and a Go library.
+        </p>
+        <p>
+          Ollama is the default brain, so with local speech models a
+          conversation can run on your own hardware after setup. You can also
+          connect Claude Code, Codex, or the Obey daemon. It ships as a native
+          macOS app, a terminal interface, and a CLI you can install with
+          Homebrew.
         </p>
         <div class="inline-links">
-          <a href="/festival-activity">Festival Activity →</a>
-          <a href="/festival-activity/terms">Terms of sale</a>
+          <a href="https://github.com/Obedience-Corp/obey-voice">Source ↗</a>
+          <a
+            href="https://github.com/Obedience-Corp/obey-voice/blob/main/docs/install.md"
+            >Install guide ↗</a
+          >
+          <a href="https://github.com/Obedience-Corp/obey-voice/releases/latest"
+            >Releases ↗</a
+          >
         </div>
       </div>
-
       <dl class="work-facts">
-        <div>
-          <dt>STATUS</dt>
-          <dd>Paid, one purchase</dd>
-        </div>
-        <div>
-          <dt>RUNS ON</dt>
-          <dd>macOS and Linux</dd>
-        </div>
-        <div>
-          <dt>NEEDS</dt>
-          <dd>Camp and Fest, installed free</dd>
-        </div>
-        <div>
-          <dt>SENDS</dt>
-          <dd>Nothing about your work</dd>
-        </div>
+        <div><dt>STATUS</dt><dd>Public</dd></div>
+        <div><dt>LICENSE</dt><dd>AGPL-3.0</dd></div>
+        <div><dt>RUNS ON</dt><dd>macOS and Linux</dd></div>
+        <div><dt>FOCUS</dt><dd>Voice agents, audio, meeting notes</dd></div>
       </dl>
     </div>
   </section>
