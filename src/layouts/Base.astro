@@ -15,16 +15,12 @@ interface Props {
   landing?: boolean;
   image?: string;
   canonical?: string;
-  // analytics is on everywhere except one page. The Festival Activity success
-  // page carries a customer's license key in its DOM, so it gets no analytics,
-  // no session recorder, and no third party script of any kind. Anything added
-  // to the head below has to respect this flag, or that key ends up in a
-  // vendor's logs.
+  // analytics defaults on. Set it to false for any page whose DOM carries a
+  // secret, such as a license key, so no third party script loads there.
+  // Anything added to the head has to respect this flag.
   analytics?: boolean;
-  // noindex keeps a page out of search results and out of the sitemap. The same
-  // success page carries a checkout session id in its URL, which is a bearer
-  // credential on the key lookup for 24 hours, so a crawler has no business on
-  // it. The sitemap filter in astro.config.mjs excludes the same route.
+  // noindex keeps a page out of search results. Pair it with a sitemap filter
+  // in astro.config.mjs to keep the page out of the sitemap too.
   noindex?: boolean;
 }
 

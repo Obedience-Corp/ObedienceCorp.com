@@ -118,19 +118,23 @@ test("built analytics initializes the existing property only on production hosts
   }
 });
 
-test("license delivery stays private and excluded from the sitemap", () => {
-  const thanks = read("festival-activity/thanks/index.html");
-  assert.match(thanks, /name="robots" content="noindex, nofollow"/);
-  assert.match(thanks, /name="referrer" content="no-referrer"/);
-  assert.match(
-    thanks,
-    /rel="canonical" href="https:\/\/obediencecorp.com\/festival-activity\/thanks\/"/,
-  );
-  assert.doesNotMatch(thanks, /googletagmanager|G-MEXG0YQYHQ|gtag\(/);
+test("retired Festival Activity routes redirect to Festival App", () => {
+  for (const path of [
+    "festival-activity",
+    "festival-activity/terms",
+    "festival-activity/thanks",
+  ]) {
+    const html = read(`${path}/index.html`);
+    assert.match(
+      html,
+      /http-equiv="refresh" content="0;url=https:\/\/fest\.build\/app"/,
+      `${path}: redirects to Festival App`,
+    );
+  }
   for (const file of readdirSync(dist).filter((f) =>
     /^sitemap.*\.xml$/.test(f),
   )) {
-    assert.doesNotMatch(read(file), /festival-activity\/thanks/);
+    assert.doesNotMatch(read(file), /festival-activity/);
   }
 });
 
@@ -140,8 +144,6 @@ test("published routes, article metadata, feeds and local links remain available
     "about",
     "thesis",
     "blog",
-    "festival-activity",
-    "festival-activity/terms",
     "blog/nine-months-of-festival",
     "blog/gates-are-decisions",
     "blog/loop-engineering",
