@@ -38,11 +38,6 @@ export default defineConfig({
         const updated = releaseDates.get(new URL(item.url).pathname);
         return updated ? { ...item, lastmod: updated } : item;
       },
-      // The Festival Activity success page is reached with a checkout session
-      // id in its query string, which reads a license key for 24 hours. Listing
-      // it invites a crawler onto the delivery page. The page also carries a
-      // noindex, set through the noindex prop on Base.astro.
-      filter: (page) => !page.endsWith("/festival-activity/thanks/"),
     }),
   ],
   // Inbound links from the previous obediencecorp.com. /thesis is deliberately
@@ -51,6 +46,11 @@ export default defineConfig({
   redirects: {
     "/products": "/work",
     "/contact": "/#contact",
+    // Festival Activity was never sold as a separate product; its timeline is
+    // the Activity view inside Festival App.
+    "/festival-activity": "https://fest.build/app",
+    "/festival-activity/terms": "https://fest.build/app",
+    "/festival-activity/thanks": "https://fest.build/app",
   },
   markdown: {
     processor: satteri({ hastPlugins: [stripHtmlComments] }),
