@@ -245,6 +245,15 @@
       "url": "https://github.com/Obedience-Corp/obey-voice"
     },
     {
+      "id": 1480012379,
+      "slug": "pi-go-sdk",
+      "name": "pi-go-sdk",
+      "description": "Go SDK for the pi coding harness (RPC subprocess client)",
+      "archived": false,
+      "fork": false,
+      "url": "https://github.com/Obedience-Corp/pi-go-sdk"
+    },
+    {
       "id": 1315644733,
       "slug": "qwen3-tts-native",
       "name": "qwen3-tts-native",
@@ -291,6 +300,30 @@
     }
   ],
   "releases": [
+    {
+      "id": 466004722,
+      "repo": "pi-go-sdk",
+      "tag": "v0.1.1",
+      "slug": "v0.1.1",
+      "name": "v0.1.1 — AppendSystemPrompt",
+      "publishedAt": "2026-12-02T08:26:35.000Z",
+      "updatedAt": "2026-12-02T08:26:35.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/pi-go-sdk/releases/tag/v0.1.1",
+      "body": "### Added\n- `RunOptions.AppendSystemPrompt` (`--append-system-prompt`) for host-controlled additive system-prompt text — first consumer is the Obey `piharness` adapter (skills index, campaign orientation, mode fragments).\n\nFull `-race` suite green; `gofmt`/`go vet` clean."
+    },
+    {
+      "id": 465956705,
+      "repo": "pi-go-sdk",
+      "tag": "v0.1.0",
+      "slug": "v0.1.0",
+      "name": "v0.1.0 — first release",
+      "publishedAt": "2026-12-02T07:35:06.000Z",
+      "updatedAt": "2026-12-02T07:35:06.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/pi-go-sdk/releases/tag/v0.1.0",
+      "body": "First release of the **pi Go SDK** — a standard-library-only Go client for the [pi](https://pi.dev) coding harness, wrapping the installed `pi` binary across a process boundary (the same pattern as `cursor-agent-go` and `grok-go-sdk`).\n\n## What's included\n\n- **RPC session transport** (`pi --mode rpc`): long-lived JSONL subprocess with id-correlated commands, typed events, `PromptAndWait` / `Steer` / `FollowUp` / `WaitIdle` / `Abort`, and graceful stdin-EOF → SIGTERM → SIGKILL shutdown.\n- **One-shot transports**: `RunPromptCtx` (authoritative result) and `StreamPrompt` (typed event channel) over `--mode json`.\n- **Full typed command surface**: state, messages, model/thinking control, compact, bash, stats, session tree (fork/clone/entries), queue modes, retries, export, capability probes — plus `Session.Do` as an escape hatch.\n- **Event taxonomy** with `UnknownEvent` passthrough, so newer pi releases degrade gracefully instead of breaking.\n- **Safety defaults**: extension dialogs are auto-cancelled when no handler is installed (headless runs can't stall on an invisible prompt); permissive policies live behind `pkg/pi/dangerous` with an env guard.\n- **Typed errors** (`Kind`: locate/spawn/protocol/command/invalid/process/cancelled/timeout/closed).\n- **Client-side option validation** — mutually exclusive pi flags fail fast as `KindInvalid` before any process starts.\n\n## Verification\n\n- `just gate`: gofmt, `go vet`, `go test -race` with `goleak`, all build targets — green\n- **80.4% statement coverage** on `pkg/pi`\n- Mock harness covers dialogs, mid-run crashes, malformed records, >64KiB frames, event floods, cancellation\n- Opt-in live gate `PI_LIVE=1 go test -run TestLiveIntegration` — **passed** against pi 1.7.0\n\n## Compatibility\n\nTargets **pi 1.7.0** (`pi.TestedPiVersion`). The RPC protocol has no version handshake, so compatibility is probe-based — see [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).\n\n## Install\n\n```bash\ngo get github.com/Obedience-Corp/pi-go-sdk@v0.1.0\n```\n\n```go\nimport \"github.com/Obedience-Corp/pi-go-sdk/pkg/pi\"\n```\n\n## Documentation\n\n- [README](README.md) — quick start, safety defaults, error model\n- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — transport and process model\n- [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) — RunOptions → pi flag mapping\n- [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) — version policy and drift procedure\n\n---\n\nApache-2.0. An independent Obedience Corp project; not affiliated with or endorsed by earendil-works/pi."
+    },
     {
       "id": 465538928,
       "repo": "homebrew-tap",
