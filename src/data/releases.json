@@ -301,6 +301,19 @@
   ],
   "releases": [
     {
+      "id": 468753388,
+      "repo": "obey-releases",
+      "product": "app",
+      "tag": "app-v0.1.17",
+      "slug": "v0.1.17",
+      "name": "Festival App app-v0.1.17",
+      "publishedAt": "2026-12-04T06:19:22.000Z",
+      "updatedAt": "2026-12-04T06:19:22.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-releases/releases/tag/app-v0.1.17",
+      "body": "Source revision: 55cf641138f5f165490c7700376f702acaea83e7\nSource tag: refs/tags/v0.1.17\n\n## Build metadata\n\n- App version: 0.1.17\n- Bundled installer version: v0.5.0\n- Platforms: macOS (arm64, x64), Linux (x64), Windows (x64)\n- Integrity: SHA256SUMS attached; verify with `sha256sum -c SHA256SUMS`\n- SBOM: deferred (tracked separately; not generated for this release)\n- macOS: no Developer ID/notarization. Use System Settings > Privacy & Security > Open Anyway for this app if Gatekeeper blocks it. Updater integrity remains independently verified.\n- Windows: installer unsigned (no Authenticode certificate); SmartScreen warns before it runs."
+    },
+    {
       "id": 468751579,
       "repo": "obey-releases",
       "product": "obey",
@@ -312,19 +325,6 @@
       "prerelease": false,
       "sourceUrl": "https://github.com/Obedience-Corp/obey-releases/releases/tag/v0.10.0",
       "body": "### Added\n\n- pi is available as a provider. Each turn runs one pi process, and later turns resume pi's own saved conversation in the same working directory. Supervised mode is refused unless the pi provider profile sets `allow_dangerous_mode`, because pi cannot ask before it uses a tool. Plan and discussion modes limit pi to its read-only tools (`read`, `grep`, `find`, `ls`). Tool calling and images are not supported through pi.\n- On Linux and macOS, `obey wrap shims ensure --dir <dir>` writes small `claude`, `codex` and `grok` scripts into a directory. With that directory first on `PATH`, typing the provider's name starts it under `obey wrap`, including through your own alias or function that ends in the bare name. A shim runs the provider directly when it is not in a terminal, when it is already inside a wrapper, when `OBEY_NO_WRAP` is set, or when obey was updated since the last `ensure`. If the wrapper fails to start, the provider still runs. `obey wrap shims check` and `obey wrap shims remove` inspect and undo them.\n- On Linux and macOS, Claude Code, Codex and Grok sessions that obey registers or finds now carry their own resume command in session metadata as `resume_argv`, for example `claude --resume <id>`. When such a session has no wrapper, its input status ends with the full command that brings it back under `obey wrap`.\n- A hook step that fails is now recorded in `bridge/hook-failures.jsonl` in obey's data directory (`$HOME/.local/share/obey/` by default). The file rotates past 1 MiB. `obey bridge doctor` and `obey bridge doctor --runtime` list the last 24 hours of failures by provider and whether each one recovered, and `--runtime --json` includes them as `hook_failures`.\n\n### Changed\n\n- Hooks find their camp in the camp registry file instead of asking the daemon for the state of every camp, so registering a session stays quick on a machine with many camps and sessions. One 3-second budget bounds each hook's work. If the daemon does not know the camp, the session is registered as unassigned instead of being lost.\n- `obey wrap` no longer creates `$HOME/.obey` or logs about config defaults before it starts a provider.\n- `obey bridge doctor --runtime` shows the daemon's own input connection reason and detail instead of `unknown`.\n\n### Fixed\n\n- On Linux and macOS, wrapped sessions that obey finds by discovery now get their input channel with a large Claude Code session store. Before, the check ran out of time on every attempt and the session never connected. A failed attempt also no longer drops an input connection the hook had already made.\n- A slow `ps` on a heavily loaded machine no longer ends a live session.\n- A message sent just as a reply or a compaction finished no longer waits up to 2 seconds in the queue before it starts.\n- Stopping a session in the middle of a compaction records it as interrupted, instead of as a failed summary that blamed the model.\n- A session waiting for input no longer loses its attention flag for good when obey checked it at the moment the session was busy.\n- Starting a turn no longer scans the creation record of every session ever made. In a large install that check took about 0.4 seconds per turn.\n- Watching one camp's sessions no longer misses that camp's events because other camps' activity filled the watcher's buffer.\n\nSource: `c0fac620fd319a54cae72b6d8c93b4922ee54d4d`.\n\nAll six platform archives passed [native source, SQLite and CLI startup verification](https://github.com/Obedience-Corp/obey-releases/actions/runs/47276815650), including service lifecycle checks on both Windows architectures."
-    },
-    {
-      "id": 468518003,
-      "repo": "obey-releases",
-      "product": "app",
-      "tag": "app-test-55cf641138f5f165490c7700376f702acaea83e7",
-      "slug": "v0.1.17",
-      "name": "Festival App 0.1.17 — invited beta",
-      "publishedAt": "2026-12-04T00:12:42.000Z",
-      "updatedAt": "2026-12-04T00:12:42.000Z",
-      "prerelease": true,
-      "sourceUrl": "https://github.com/Obedience-Corp/obey-releases/releases/tag/app-test-55cf641138f5f165490c7700376f702acaea83e7",
-      "body": "## What changed\n- List sessions every 30 seconds and on focus so a dropped lifecycle event cannot hide a session (#551)\n- Show a read-only session's reason and a copyable resume command (#552)\n- Show each provider's wrap state and never block setup on a provider command status (#553)\n- Keep ended sessions gone and stop double lists in the session reconcile (#554)\n- Show every older conflict, update obey once per launch, and say Festival cannot tell for commands it cannot classify (#555)\n- Show the one-time wrap notice once (#556)\n- Bundle festival-installer v0.5.0 and require it (#558)\n- Add a first-run tour for new installs: a small non-modal card walks a new user through camps, the workspace and projects, with a replay (#559)\n- Prepare Festival App 0.1.17 (#562); version 0.1.16 was built but not published, because the public Windows verification's cleanup check needed a fix\n- Skip the macOS resize check on a locked console so pushes from a locked Mac pass (#557) and run it only when asked (#561); development tooling only\n\n## Access policy and install route\nCore App and embedded Activity are free in current source without an account, license key or expiry (docs/release-runbook.md, \"Free App launch handoff\"). This is a candidate: install it by hand over the current App (manual installer replacement). It does not move app-stable, so the in-app updater does not offer it.\n\n## Verified platforms\nThe public verifier (obey-releases run 47233404174, verifier revision 1fa960c6) installed and launched this build on four machines, and all four reports passed:\n- macOS Apple silicon (macos-15, aarch64-apple-darwin)\n- macOS Intel (macos-15-intel, x86_64-apple-darwin)\n- Windows x64 (windows-2025, x86_64-pc-windows-msvc)\n- Linux x64 (ubuntu-24.04, x86_64-unknown-linux-gnu; deb and AppImage)\n\nEach report names version 0.1.17, this source and bundled festival-installer v0.5.0. The launch screenshots were read before publishing: each shows the app window running first-time setup. Linux arm64 and Windows arm64 were not verified.\n\nSource revision: 55cf641138f5f165490c7700376f702acaea83e7"
     },
     {
       "id": 467740122,
