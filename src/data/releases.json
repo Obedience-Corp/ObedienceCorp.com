@@ -218,6 +218,15 @@
       "url": "https://github.com/Obedience-Corp/obey-go-sdk"
     },
     {
+      "id": 1490583013,
+      "slug": "obey-python-sdk",
+      "name": "obey-python-sdk",
+      "description": "Obey Python SDK: build Python applications around the Obey daemon",
+      "archived": false,
+      "fork": false,
+      "url": "https://github.com/Obedience-Corp/obey-python-sdk"
+    },
+    {
       "id": 1372195174,
       "slug": "obey-releases",
       "name": "obey-releases",
@@ -234,6 +243,15 @@
       "archived": false,
       "fork": false,
       "url": "https://github.com/Obedience-Corp/obey-shared"
+    },
+    {
+      "id": 1490583054,
+      "slug": "obey-typescript-sdk",
+      "name": "obey-typescript-sdk",
+      "description": "Obey TypeScript SDK: build TypeScript applications around the Obey daemon",
+      "archived": false,
+      "fork": false,
+      "url": "https://github.com/Obedience-Corp/obey-typescript-sdk"
     },
     {
       "id": 1338085018,
@@ -300,6 +318,30 @@
     }
   ],
   "releases": [
+    {
+      "id": 478126492,
+      "repo": "obey-typescript-sdk",
+      "tag": "v0.3.1",
+      "slug": "v0.3.1",
+      "name": "Obey TypeScript SDK v0.3.1",
+      "publishedAt": "2026-12-11T12:13:25.000Z",
+      "updatedAt": "2026-12-11T12:13:25.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-typescript-sdk/releases/tag/v0.3.1",
+      "body": "# Obey TypeScript SDK v0.3.1\n\nThe first published TypeScript SDK, at parity with the Obey Go SDK v0.3.1.\nVersion 0.3.0 was prepared but never published.\n\n```sh\nnpm install @obedience-corp/obey-sdk@0.3.1\n```\n\n- One-shot runs: `runPrompt` and `streamPrompt`, with run protocol v2 live\n  events when advertised and a final-only fallback otherwise.\n- Capabilities, daemon status and typed provider/model discovery:\n  `capabilities`, `status`, `providers`, `models`, `refreshModels` and\n  `preflight`.\n- Durable sessions: `createSession`, `openSession`, `send` with idempotency\n  keys, `openTurn`, `turn.state`, `turn.wait`, transcripts, `attach` and\n  `observe`.\n- Approvals and controls: `pendingApprovals`, `respondApproval`,\n  `turn.cancel` and `session.stop`.\n- Session timers: `timerOwner`, `timerPromptsToClient`, `session.timers`,\n  `session.cancelTimer` and `timer_fired` events. Timers need an Obey that\n  advertises `session_timers` (version 2 for `timerPromptsToClient`); otherwise\n  these return `unsupported_protocol` before creating anything.\n- `ProviderInfo.onDevice` reports whether what a provider is sent stays on\n  this machine: a local runtime or OpenAI-compatible server on a loopback\n  address, or Apple's on-device model. It is undefined from an Obey that\n  predates it; treat that as not on device.\n- int64 and uint64 values are `bigint`, so counters and sequences keep full\n  precision.\n\nESM-only, Node.js 24+, Apache-2.0, no runtime dependencies. Tested on Linux\nagainst a fake `obey` and against stable Obey 0.13.0, and on macOS 26.5 arm64 with Node.js 24.12; Windows is unverified.\nThis is a 0.x release: the API may change in a minor version.\n\nSee [compatibility](https://github.com/Obedience-Corp/obey-typescript-sdk/blob/v0.3.1/docs/compatibility.md) and\n[integration evidence](https://github.com/Obedience-Corp/obey-typescript-sdk/blob/v0.3.1/docs/integration-evidence.md)."
+    },
+    {
+      "id": 478126464,
+      "repo": "obey-python-sdk",
+      "tag": "v0.3.1",
+      "slug": "v0.3.1",
+      "name": "Obey Python SDK v0.3.1",
+      "publishedAt": "2026-12-11T12:13:24.000Z",
+      "updatedAt": "2026-12-11T12:13:24.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-python-sdk/releases/tag/v0.3.1",
+      "body": "# Obey Python SDK v0.3.1\n\nFirst release on PyPI. It follows the Obey Go SDK v0.3.1. Version 0.3.0 was\nprepared but never published; 0.3.1 is the same release plus\n`ProviderInfo.on_device`.\n\n```sh\npip install obey-sdk==0.3.1\n```\n\n- `Client` and `AsyncClient` share one API: capabilities, daemon status,\n  provider and model discovery with preflight, and one-shot prompts through\n  `run_prompt` and `stream_prompt`.\n- `create_session`, durable `send`/`wait`, `open_turn`, transcripts,\n  `attach` and `observe`, pending approvals with `respond_approval`,\n  `turn.cancel` and `session.stop`.\n- `ProviderInfo.on_device` reports whether what a provider is sent stays on\n  this machine. It is `None` from an Obey that predates it; treat `None` as\n  not on device.\n- Session timers: `timer_owner` and `timer_prompts_to_client` on sessions and\n  one-shot runs, `session.timers()`, `session.cancel_timer()` and `timer_fired`\n  events on attach.\n- One `ObeyError` type with stable codes and the identity needed for recovery.\n  Nothing is retried or approved for you.\n\nVerified against the public Obey 0.13.0 release with a loopback provider,\nincluding timers, approvals and cancel. Timers need an Obey that advertises the\n`session_timers` protocol (version 2 for `timer_prompts_to_client`); older\nreleases return `unsupported_protocol` before creating anything. Python 3.11+,\nApache-2.0, standard-library-only runtime. Tested on Linux and on macOS 26.5 arm64 with Python 3.11 and 3.13; Windows\nis unverified.\n\nSee [compatibility](https://github.com/Obedience-Corp/obey-python-sdk/blob/v0.3.1/docs/compatibility.md) for the differences from the Go SDK."
+    },
     {
       "id": 476127893,
       "repo": "obey-go-sdk",
