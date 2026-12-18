@@ -263,6 +263,15 @@
       "url": "https://github.com/Obedience-Corp/obey-voice"
     },
     {
+      "id": 1501389843,
+      "slug": "obey-voice-python-sdk",
+      "name": "obey-voice-python-sdk",
+      "description": "Build voice agents in Python with Obey Voice: local speech, your own tools and prompts",
+      "archived": false,
+      "fork": false,
+      "url": "https://github.com/Obedience-Corp/obey-voice-python-sdk"
+    },
+    {
       "id": 1480012379,
       "slug": "pi-go-sdk",
       "name": "pi-go-sdk",
@@ -318,6 +327,42 @@
     }
   ],
   "releases": [
+    {
+      "id": 488503106,
+      "repo": "obey-voice-python-sdk",
+      "tag": "v0.1.0",
+      "slug": "v0.1.0",
+      "name": "Obey Voice Python SDK v0.1.0",
+      "publishedAt": "2026-12-18T21:36:21.000Z",
+      "updatedAt": "2026-12-18T21:36:21.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-voice-python-sdk/releases/tag/v0.1.0",
+      "body": "First release of the Obey Voice Python SDK: build voice agents in Python with your own instructions and tools, on the Obey Voice engine.\n\n```\npip install obey-voice-sdk\n```\n\nNeeds Python 3.11 or later and [Obey Voice v0.7.0](https://github.com/Obedience-Corp/obey-voice/releases/tag/v0.7.0) or later. See the [README](https://github.com/Obedience-Corp/obey-voice-python-sdk#readme) to get started."
+    },
+    {
+      "id": 488469953,
+      "repo": "homebrew-tap",
+      "tag": "obey-voice-v0.7.0",
+      "slug": "obey-voice-v0.7.0",
+      "name": "Obey Voice v0.7.0 bottles",
+      "publishedAt": "2026-12-18T21:13:15.000Z",
+      "updatedAt": "2026-12-18T21:13:15.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/homebrew-tap/releases/tag/obey-voice-v0.7.0",
+      "body": "Native bottles from tap b63aff5313d4dcf0f032e79a7aae242c2aa95ea1; promoted by just release create."
+    },
+    {
+      "id": 488455907,
+      "repo": "obey-voice",
+      "tag": "v0.7.0",
+      "slug": "v0.7.0",
+      "name": "Obey Voice v0.7.0",
+      "publishedAt": "2026-12-18T20:46:15.000Z",
+      "updatedAt": "2026-12-18T21:25:21.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-voice/releases/tag/v0.7.0",
+      "body": "## What's Changed\n* Don't call an Obey persona hosted when Obey says its profile stays on this machine by @lancekrogers in https://github.com/Obedience-Corp/obey-voice/pull/611\n* Stop the mic gain control from clipping speech after a pause by @lancekrogers in https://github.com/Obedience-Corp/obey-voice/pull/612\n* Show the voice front-end the app uses in config and config get by @lancekrogers in https://github.com/Obedience-Corp/obey-voice/pull/613\n* Default the Obey tool policy to daemon and report a strict one before a turn fails by @lancekrogers in https://github.com/Obedience-Corp/obey-voice/pull/614\n* Keep the conversation when a private route decision cannot be read by @lancekrogers in https://github.com/Obedience-Corp/obey-voice/pull/615\n* Add custom_agent: an Ollama persona on its own prompt and custom tools only by @lancekrogers in https://github.com/Obedience-Corp/obey-voice/pull/616\n* custom_agent: treat host tools, names and prompt braces as plain input by @lancekrogers in https://github.com/Obedience-Corp/obey-voice/pull/617\n* Prepare v0.7.0 by @lancekrogers in https://github.com/Obedience-Corp/obey-voice/pull/618\n\n\n**Full Changelog**: https://github.com/Obedience-Corp/obey-voice/compare/v0.6.1...v0.7.0"
+    },
     {
       "id": 487733224,
       "repo": "festival",
