@@ -328,6 +328,19 @@
   ],
   "releases": [
     {
+      "id": 489494358,
+      "repo": "obey-releases",
+      "product": "obey",
+      "tag": "v0.14.0",
+      "slug": "v0.14.0",
+      "name": "Obey 0.14.0",
+      "publishedAt": "2026-12-19T22:13:20.000Z",
+      "updatedAt": "2026-12-19T22:13:20.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-releases/releases/tag/v0.14.0",
+      "body": "### Run one model on several machines\n\n- A **pool** is one provider name for the same model on several machines. obey places each session on a member, queues turns when a member is full, and moves an idle session when its member fails.\n- `obey pools` opens a live view where you can create pools, add machines, calibrate and change settings. `create`, `add`, `edit`, `remove`, `status` and `calibrate` do the same from the command line.\n- Pools use Ollama and llama.cpp, on this machine or on others over an ssh tunnel or a direct address.\n- `obey session create --min-context 64k` places a session only on a member with enough context.\n\n### Use every machine you have\n\n- `obey machines pair` connects the obey daemons on your machines. A paired machine only reports what it has loaded, its load and its usage. Pairing doesn't let it run your sessions.\n- When a pool is full and a paired machine already has its model, obey suggests adding that machine. `obey pools edit <pool> --auto-add present` adds it for you when the model is already loaded. obey never downloads or loads a model on another machine.\n- Give a machine one slot limit across all its pools, and hold slots back for your own work, with `fleet.machines.<id>` in `daemon.yaml`.\n- Placement follows each member's measured speed. Choose `pack` or `spread` per pool.\n- `obey usage rollup` shows tokens and cost by model, provider and machine. Add `--fleet` for paired machines.\n\n### Local models and chat\n\n- Context sizes go up to 1M tokens, and sessions on OpenAI-compatible local servers use the context window the server reports.\n- A small local model can load beside a large busy one when memory has room.\n- `obey chat` continues paused conversations, settles interrupted replies, resends a message the daemon never received, and says why a message is waiting.\n- `obey providers` says which providers keep what you send on this machine, and lists pools.\n\n### Good to know\n\n- The daemon updates its database the first time it starts. Back up `~/.local/share/obey` first if you might go back to 0.13.0.\n- Changes to `fleet` settings apply after a daemon restart.\n- A memory reserve only warns, and a VRAM reserve can't be measured yet.\n- With a large Ollama model in the safetensors format, obey can overestimate memory, and `obey doctor` may then fail `budget headroom` even though the model fits.\n\nGuides: [Obey documentation](https://docs.fest.build/obey/).\n\nSource: `342c094266849b3d8a05cabe125dbad9c831e39a`.\n\nAll six platform archives passed [native source, SQLite and CLI startup verification](https://github.com/Obedience-Corp/obey-releases/actions/runs/50545977665), including service lifecycle checks on both Windows architectures."
+    },
+    {
       "id": 488503106,
       "repo": "obey-voice-python-sdk",
       "tag": "v0.1.0",
