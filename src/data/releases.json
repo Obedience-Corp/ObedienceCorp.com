@@ -328,6 +328,32 @@
   ],
   "releases": [
     {
+      "id": 491485088,
+      "repo": "obey-releases",
+      "product": "app",
+      "tag": "app-v0.1.21",
+      "slug": "v0.1.21",
+      "name": "Festival App app-v0.1.21",
+      "publishedAt": "2026-12-21T16:34:28.000Z",
+      "updatedAt": "2026-12-21T16:34:28.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-releases/releases/tag/app-v0.1.21",
+      "body": "Source revision: 2d6f3293836a137a8889b50877e656a5466c8e78\nSource tag: refs/tags/v0.1.21\n\n## Build metadata\n\n- App version: 0.1.21\n- Bundled installer version: v0.6.2\n- Platforms: macOS (arm64, x64), Linux (x64), Windows (x64)\n- Integrity: SHA256SUMS attached; verify with `sha256sum -c SHA256SUMS`\n- SBOM: deferred (tracked separately; not generated for this release)\n- macOS: no Developer ID/notarization. Use System Settings > Privacy & Security > Open Anyway for this app if Gatekeeper blocks it. Updater integrity remains independently verified.\n- Windows: installer unsigned (no Authenticode certificate); SmartScreen warns before it runs."
+    },
+    {
+      "id": 491352414,
+      "repo": "obey-releases",
+      "product": "obey",
+      "tag": "v0.15.0",
+      "slug": "v0.15.0",
+      "name": "Obey 0.15.0",
+      "publishedAt": "2026-12-21T14:37:33.000Z",
+      "updatedAt": "2026-12-21T14:37:33.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-releases/releases/tag/v0.15.0",
+      "body": "### Build on pools from your own code\n\n- `obey run --min-context 64k` places a one-shot run only on a pool member with enough context, like `obey session create --min-context`. A value no member can hold is refused before anything starts.\n- Each run, and each turn attempt in `obey turn show` and `obey turn attempts`, reports the pool member and machine that served it (`pool_member` and `node` in JSON). `node` is `local` for this machine, otherwise a paired machine's ID.\n- `obey doctor --json --capabilities-only` now advertises `pools_status`, `machines_list`, `machines_status`, `usage_rollup` and `session_min_context`. `obey pools status --json`, `obey machines list --json`, `obey machines status --json` and `obey usage rollup --json` carry a `schema` and `version`, so a program can check what it reads.\n- The Obey SDKs for Go, Python and TypeScript use these in their next release.\n\n### Fixes\n\n- Memory estimates use the layer count an Ollama model reports, when it doesn't report its attention layout. A model that fits is no longer refused because obey assumed 80 layers. The estimate is still above real use for these models.\n\n### Good to know\n\n- No database changes since 0.14.0.\n\nGuides: [Obey documentation](https://docs.fest.build/obey/).\n\nSource: `a4c2a762504cf118f3735ca58c6e63b7f288afc4`.\n\nAll six platform archives passed [native source, SQLite and CLI startup verification](https://github.com/Obedience-Corp/obey-releases/actions/runs/50821817327), including service lifecycle checks on both Windows architectures."
+    },
+    {
       "id": 489494358,
       "repo": "obey-releases",
       "product": "obey",
