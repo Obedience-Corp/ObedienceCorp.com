@@ -29,6 +29,15 @@
       "url": "https://github.com/Obedience-Corp/apple-fm-go"
     },
     {
+      "id": 1506291829,
+      "slug": "audio-cpp-native",
+      "name": "audio-cpp-native",
+      "description": "Native speech and sound effects for Obey Voice: pinned audio.cpp builds for Metal, CUDA, Vulkan and CPU",
+      "archived": false,
+      "fork": false,
+      "url": "https://github.com/Obedience-Corp/audio-cpp-native"
+    },
+    {
       "id": 1343214549,
       "slug": "build-util",
       "name": "build-util",
@@ -327,6 +336,19 @@
     }
   ],
   "releases": [
+    {
+      "id": 493590247,
+      "repo": "obey-releases",
+      "product": "obey",
+      "tag": "v0.15.2",
+      "slug": "v0.15.2",
+      "name": "Obey 0.15.2",
+      "publishedAt": "2026-12-22T21:52:44.000Z",
+      "updatedAt": "2026-12-22T21:52:44.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/obey-releases/releases/tag/v0.15.2",
+      "body": "### Improvements\n\n- **`obey run --json` tells you what served a run.** The usage record now names the pool member and the machine, even when the run doesn't name a camp. Until now that needed `--protocol-version 2` and `--campaign`. The [Go, Python and TypeScript SDKs](https://docs.fest.build/obey/sdks/) will read these fields from version 0.4.1.\n\n### Good to know\n\n- No database changes since 0.15.1.\n\nGuides: [Obey documentation](https://docs.fest.build/obey/).\n\nSource: `03a93f3033575ed786f162c813adc29a685eada3`.\n\nAll six platform archives passed [native source, SQLite and CLI startup verification](https://github.com/Obedience-Corp/obey-releases/actions/runs/51172567488), including service lifecycle checks on both Windows architectures."
+    },
     {
       "id": 491925479,
       "repo": "obey-releases",
