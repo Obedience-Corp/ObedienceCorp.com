@@ -337,6 +337,18 @@
   ],
   "releases": [
     {
+      "id": 495212474,
+      "repo": "festival-installer",
+      "tag": "v0.7.0",
+      "slug": "v0.7.0",
+      "name": "v0.7.0",
+      "publishedAt": "2026-12-23T20:48:33.000Z",
+      "updatedAt": "2026-12-23T20:48:33.000Z",
+      "prerelease": false,
+      "sourceUrl": "https://github.com/Obedience-Corp/festival-installer/releases/tag/v0.7.0",
+      "body": "## What's Changed\n* Install Obey Voice with festival install obey-voice by @lancekrogers in https://github.com/Obedience-Corp/festival-installer/pull/90\n* Install, update and remove Obey Voice through Homebrew or Scoop by @lancekrogers in https://github.com/Obedience-Corp/festival-installer/pull/91\n\n\n**Full Changelog**: https://github.com/Obedience-Corp/festival-installer/compare/v0.6.2...v0.7.0"
+    },
+    {
       "id": 494810391,
       "repo": "homebrew-tap",
       "tag": "obey-voice-v0.8.1",
